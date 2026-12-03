@@ -12,7 +12,7 @@
 | **Course** | CSE-2200 · AUST |
 | **Repository** | https://github.com/Turjo101365/assignment-cse-2200 |
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [Quick start](#quick-start) · [Project structure](#project-structure) · [Team](#team)
+**Contents:** [In 30 seconds](#in-30-seconds) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Project structure](#project-structure) · [Team](#team)
 
 ## In 30 seconds
 
@@ -20,6 +20,15 @@
 - **Components.** `AuthorProfile`, `ReactionsBar` (click to select a reaction) and comment lists with sample data.
 - **Stack.** React 19, React Router 7, plain CSS (`App.css`).
 - **Status.** Coursework; content is placeholder text.
+
+## Screenshots
+
+Every page, one picture each. Captured from a local production build.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/article.webp" alt="Article page"><br><sub><b>Article page</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/comments.webp" alt="Reactions &amp; comments"><br><sub><b>Reactions &amp; comments</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/page-2.webp" alt="Comments page 2"><br><sub><b>Comments page 2</b></sub></td></tr>
+</table>
 
 ## Quick start
 
