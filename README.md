@@ -44,7 +44,7 @@ A single-page layout exercise: recreate an article page with an author profile c
 
 ### Key features
 
-- **Author card:** profile picture, name and bio.
+- **Author card:** a round picture placeholder, name and a short line of text.
 - **Reactions bar:** Like, Love, Angry and Sad with percentages; clicking one makes it active.
 - **Comments:** "20 Comments" with an input box, per-comment reactions and three pages of sample comments.
 - **Routing:** React Router with `/` (article) and `/author` (author profile).
@@ -81,7 +81,7 @@ flowchart LR
 
 | Component | State | What it does |
 |---|---|---|
-| `AuthorProfile` | — | Author picture, name and bio |
+| `AuthorProfile` | — | Picture placeholder, name and a short line of text |
 | `ReactionsBar` | `active` | Four reactions with percentages; one can be selected |
 | `Comment` | `reaction` | One comment with its own reaction buttons |
 | `CommentsSection` | `page` | Comment input and three pages of comments with pagination buttons |
