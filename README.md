@@ -1,25 +1,53 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg">
-  <img alt="CSE-2200 Assignment: A React article page: author card, reactions and comments." src="docs/brand/banner-light.svg" width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg?v=2">
+    <img alt="CSE-2200 Assignment: A React article page: author card, reactions and comments." src="docs/brand/banner-light.svg?v=2" width="100%">
+  </picture>
+</p>
 
-**A React assignment for CSE-2200.** It recreates an article page layout with an author profile card, a reactions bar (Like, Love, Angry, Sad with percentages and an active state) and paged comment threads, using React Router for navigation.
+<h1 align="center">CSE-2200 Assignment</h1>
 
-![React: 19](https://img.shields.io/badge/React-19-1F1214?logo=react) ![React Router: 7](https://img.shields.io/badge/React%20Router-7-1F1214?logo=reactrouter) ![Create React App: 5](https://img.shields.io/badge/Create%20React%20App-5-1F1214)
+<p align="center">A React article page: an author card, a reactions bar and paged comment threads</p>
 
-|  |  |
-| --- | --- |
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/React%20Router-7-CA4245?logo=reactrouter&logoColor=white" alt="React Router 7">
+  <img src="https://img.shields.io/badge/Create%20React%20App-5-09D3AC?logo=createreactapp&logoColor=white" alt="Create React App 5">
+  <img src="https://img.shields.io/badge/CSS-plain-1572B6?logo=css3&logoColor=white" alt="Plain CSS">
+</p>
+
+<p align="center">Coursework for <b>CSE-2200</b> at AUST.</p>
+
+| | |
+|---|---|
 | **Course** | CSE-2200 · AUST |
-| **Repository** | https://github.com/Turjo101365/assignment-cse-2200 |
+| **Repository** | <https://github.com/Turjo101365/Assignment-CSE-2200> |
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Project structure](#project-structure) · [Team](#team)
+<p align="center">
+  <img src="docs/screens/pages/article.webp" width="1200" alt="Article page with the author card and reactions bar">
+</p>
 
-## In 30 seconds
+## Contents
 
-- **What it is.** A single-page React layout exercise.
-- **Components.** `AuthorProfile`, `ReactionsBar` (click to select a reaction) and comment lists with sample data.
-- **Stack.** React 19, React Router 7, plain CSS (`App.css`).
-- **Status.** Coursework; content is placeholder text.
+- [Overview](#overview)
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+- [Components](#components)
+- [Quick start](#quick-start)
+- [Limitations](#limitations)
+- [Credits](#credits)
+- [Team](#team)
+
+## Overview
+
+A single-page layout exercise: recreate an article page with an author profile card, a reactions bar and comment threads, using React components and state.
+
+### Key features
+
+- **Author card:** profile picture, name and bio.
+- **Reactions bar:** Like, Love, Angry and Sad with percentages; clicking one makes it active.
+- **Comments:** "20 Comments" with an input box, per-comment reactions and three pages of sample comments.
+- **Routing:** React Router with `/` (article) and `/author` (author profile).
 
 ## Screenshots
 
@@ -30,6 +58,35 @@ Every page, one picture each. Captured from a local production build.
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/page-2.webp" alt="Comments page 2"><br><sub><b>Comments page 2</b></sub></td></tr>
 </table>
 
+## Architecture
+
+```mermaid
+flowchart LR
+    R["React Router"] --> H["Home ( / )"]
+    R --> AP["AuthorProfile ( /author )"]
+    H --> A["AuthorProfile"]
+    H --> RB["ReactionsBar<br/>active reaction state"]
+    H --> CS["CommentsSection<br/>page state"]
+    CS --> C["Comment<br/>own reaction state"]
+```
+
+| File | Responsibility |
+|---|---|
+| `src/App.js` | Routes and components: `AuthorProfile`, `ReactionsBar`, `Comment`, `CommentsSection`, `Home` |
+| `src/App.css` | Styles |
+| `src/index.js` | Entry point |
+| `public/` | Static assets |
+
+## Components
+
+| Component | State | What it does |
+|---|---|---|
+| `AuthorProfile` | — | Author picture, name and bio |
+| `ReactionsBar` | `active` | Four reactions with percentages; one can be selected |
+| `Comment` | `reaction` | One comment with its own reaction buttons |
+| `CommentsSection` | `page` | Comment input and three pages of comments with pagination buttons |
+| `Home` | — | The article page that puts them together |
+
 ## Quick start
 
 ```bash
@@ -38,23 +95,21 @@ npm start        # http://localhost:3000
 npm run build    # production build in build/
 ```
 
-## Project structure
+## Limitations
 
-```text
-src/App.js    page layout, author card, reactions bar, comments
-src/App.css   styles
-public/       static assets
-```
+- Coursework: the article and comments are placeholder text, and nothing is saved.
+- There is no backend; reactions and the comment box reset on reload.
+
+## Credits
+
+- Built with Create React App, React and React Router.
+- License: none yet; all rights reserved by the author until one is added.
 
 ## Team
 
 | Name | Role | GitHub |
-| --- | --- | --- |
+|---|---|---|
 | Tanmoy Chowdhury Turjo | Student | [@Turjo101365](https://github.com/Turjo101365) |
-
-## Licence
-
-No licence file has been added yet; all rights reserved by the authors until one is.
 
 ---
 
