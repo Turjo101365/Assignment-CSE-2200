@@ -114,3 +114,12 @@ npm run build    # production build in build/
 ---
 
 <p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
+
+## Docker
+
+GitHub Actions (`.github/workflows/docker-publish.yml`) builds the image on every push and pushes `<dockerhub-user>/assignment-cse-2200` to Docker Hub from `main` and from `v*` tags.
+
+```bash
+docker run -p 8080:8080 <dockerhub-user>/assignment-cse-2200   # then open http://localhost:8080
+docker build -t assignment-cse-2200 .                           # build it yourself
+```
