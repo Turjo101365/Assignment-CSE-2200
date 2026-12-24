@@ -9,6 +9,25 @@ const renderAt = (path = '/') => {
 
 const commentsBox = () => screen.getByText(/Comments?$/).closest('.comments-box');
 
+beforeEach(() => window.localStorage.clear());
+
+describe('saved comments', () => {
+  it('shows your comment again after a reload', async () => {
+    const { unmount } = renderAt('/');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Write your comment' }), 'Still here{Enter}');
+    unmount();
+    renderAt('/');
+    expect(screen.getByText('Still here')).toBeInTheDocument();
+    expect(screen.getByText('7 Comments')).toBeInTheDocument();
+  });
+
+  it('falls back to the sample comments when the saved data is damaged', () => {
+    window.localStorage.setItem('article-comments', '{not json');
+    renderAt('/');
+    expect(screen.getByText('6 Comments')).toBeInTheDocument();
+  });
+});
+
 describe('article page', () => {
   beforeEach(() => renderAt('/'));
 
