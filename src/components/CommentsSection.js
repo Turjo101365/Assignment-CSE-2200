@@ -1,24 +1,20 @@
 import { useState } from 'react';
-import { commentsData } from '../data/comments';
+import { COMMENTS_PER_PAGE, useComments } from '../hooks/useComments';
 import { Comment } from './Comment';
 
-/** "24 December 2026", the format the sample comments use */
-export function formatCommentDate(date) {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
+/** The list of comments with the form and the pages. */
 export function CommentsSection() {
+  const { comments, post, react, report } = useComments();
   const [page, setPage] = useState(0);
-  const [pages, setPages] = useState(commentsData);
   const [draft, setDraft] = useState('');
-  const totalComments = pages.reduce((sum, pageComments) => sum + pageComments.length, 0);
+  const pageCount = Math.ceil(comments.length / COMMENTS_PER_PAGE);
+  const visible = comments.slice(page * COMMENTS_PER_PAGE, (page + 1) * COMMENTS_PER_PAGE);
 
-  const postComment = (e) => {
+  const submit = (e) => {
     e.preventDefault();
     const text = draft.trim();
     if (!text) return;
-    const comment = { id: `own-${Date.now()}`, author: 'You', date: formatCommentDate(new Date()), text, likes: 0, dislikes: 0 };
-    setPages(([first, ...rest]) => [[comment, ...first], ...rest]);
+    post(text);
     setPage(0);
     setDraft('');
   };
@@ -26,10 +22,10 @@ export function CommentsSection() {
   return (
     <div className="comments-box">
       <div className="comments-title">
-        {totalComments} {totalComments === 1 ? 'Comment' : 'Comments'}
+        {comments.length} {comments.length === 1 ? 'Comment' : 'Comments'}
       </div>
       <hr className="divider" />
-      <form className="comment-form" onSubmit={postComment}>
+      <form className="comment-form" onSubmit={submit}>
         <input
           className="comment-input"
           placeholder="Write your comment.."
@@ -42,11 +38,16 @@ export function CommentsSection() {
           Post
         </button>
       </form>
-      {pages[page].map((c, i) => (
-        <Comment key={c.id ?? `${page}-${i}`} {...c} />
+      {visible.map((comment) => (
+        <Comment
+          key={comment.id}
+          comment={comment}
+          onReact={(reaction) => react(comment.id, reaction)}
+          onReport={() => report(comment.id)}
+        />
       ))}
       <nav className="pagination" aria-label="Comment pages">
-        {pages.map((_, num) => (
+        {Array.from({ length: pageCount }, (_, num) => (
           <button
             key={num}
             className={`page-btn${page === num ? ' active' : ''}`}
