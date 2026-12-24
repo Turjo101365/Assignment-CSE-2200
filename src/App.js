@@ -43,11 +43,15 @@ const commentsData = [
   [
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "10 February 2025",
       text: "Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor",
     },
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "10 February 2025",
       text: "Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor",
     },
@@ -55,11 +59,15 @@ const commentsData = [
   [
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "11 February 2025",
       text: "Second page comment. Lorem Ipsum Dolor Lorem Ipsum Dolor.",
     },
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "11 February 2025",
       text: "Second page comment. Lorem Ipsum Dolor Lorem Ipsum Dolor.",
     },
@@ -67,18 +75,22 @@ const commentsData = [
   [
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "12 February 2025",
       text: "Third page comment. Lorem Ipsum Dolor.",
     },
     {
       author: "Author Name",
+      likes: 12,
+      dislikes: 1,
       date: "12 February 2025",
       text: "Third page comment. Lorem Ipsum Dolor.",
     },
   ],
 ];
 
-function Comment({ author, date, text }) {
+function Comment({ author, date, text, likes = 0, dislikes = 0 }) {
   const [reaction, setReaction] = useState(null);
 
   return (
@@ -97,7 +109,7 @@ function Comment({ author, date, text }) {
             aria-pressed={reaction === 'like'}
             onClick={() => setReaction(reaction === 'like' ? null : 'like')}
           >
-            Like 12
+            Like {likes + (reaction === 'like' ? 1 : 0)}
           </button>
           <button
             type="button"
@@ -105,7 +117,7 @@ function Comment({ author, date, text }) {
             aria-pressed={reaction === 'dislike'}
             onClick={() => setReaction(reaction === 'dislike' ? null : 'dislike')}
           >
-            Dislike 1
+            Dislike {dislikes + (reaction === 'dislike' ? 1 : 0)}
           </button>
           <button type="button" className="reply-link">Reply</button>
         </div>
@@ -116,17 +128,20 @@ function Comment({ author, date, text }) {
 
 function CommentsSection() {
   const [page, setPage] = useState(0);
+  const totalComments = commentsData.reduce((sum, pageComments) => sum + pageComments.length, 0);
 
   return (
     <div className="comments-box">
-      <div className="comments-title">20 Comments</div>
+      <div className="comments-title">
+        {totalComments} {totalComments === 1 ? 'Comment' : 'Comments'}
+      </div>
       <hr className="divider" />
       <input className="comment-input" placeholder="Write your comment.." aria-label="Write your comment" />
       {commentsData[page].map((c, i) => (
-        <Comment key={i} {...c} />
+        <Comment key={`${page}-${i}`} {...c} />
       ))}
       <nav className="pagination" aria-label="Comment pages">
-        {[0, 1, 2].map(num => (
+        {commentsData.map((_, num) => (
           <button
             key={num}
             className={`page-btn${page === num ? ' active' : ''}`}
