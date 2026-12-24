@@ -16,6 +16,14 @@ describe('article page', () => {
     expect(screen.getByText('6 Comments')).toBeInTheDocument();
   });
 
+  it('reports a comment and takes it back', async () => {
+    const [report] = screen.getAllByRole('button', { name: 'Report' });
+    await userEvent.click(report);
+    expect(report).toHaveTextContent('Reported');
+    await userEvent.click(report);
+    expect(report).toHaveTextContent('Report');
+  });
+
   it('switches comment pages', async () => {
     await userEvent.click(screen.getByRole('button', { name: 'Comments page 2' }));
     expect(within(commentsBox()).getAllByText(/Second page comment/)).toHaveLength(2);

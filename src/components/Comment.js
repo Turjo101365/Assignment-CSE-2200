@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 export function Comment({ id, author, date, text, likes = 0, dislikes = 0 }) {
   const isOwn = typeof id === 'string' && id.startsWith('own-');
   const [reaction, setReaction] = useState(null);
+  const [reported, setReported] = useState(false);
 
   return (
     <div className="comment-row">
@@ -12,7 +13,11 @@ export function Comment({ id, author, date, text, likes = 0, dislikes = 0 }) {
         <div className="comment-header">
           {isOwn ? <span className="author-name">{author}</span> : <Link to="/author" className="author-name">{author}</Link>},{' '}
           <span className="comment-date">{date}</span>
-          <button type="button" className="report-link">Report</button>
+          {!isOwn && (
+            <button type="button" className="report-link" aria-pressed={reported} onClick={() => setReported(!reported)}>
+              {reported ? 'Reported' : 'Report'}
+            </button>
+          )}
         </div>
         <div className="comment-text">{text}</div>
         <div className="comment-actions">
