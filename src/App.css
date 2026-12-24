@@ -286,3 +286,31 @@
     transform: rotate(360deg);
   }
 }
+
+/* The reaction, report and reply controls are real buttons: strip the browser's button chrome
+   so they keep the look the spans had */
+.reaction,
+.comment-reaction,
+.report-link,
+.reply-link {
+  font-family: inherit;
+  line-height: inherit;
+  background: none;
+  border: none;
+}
+.report-link,
+.reply-link {
+  padding: 0;
+}
+.reaction-label,
+.reaction-percent {
+  display: block;
+}
+.reaction:focus-visible,
+.comment-reaction:focus-visible,
+.report-link:focus-visible,
+.reply-link:focus-visible,
+.page-btn:focus-visible {
+  outline: 2px solid #1a3180;
+  outline-offset: 2px;
+}
