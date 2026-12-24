@@ -3,57 +3,7 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { AuthorProfile } from './components/AuthorProfile';
 import { ReactionsBar } from './components/ReactionsBar';
-
-const commentsData = [
-  [
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "10 February 2025",
-      text: "Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor",
-    },
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "10 February 2025",
-      text: "Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor Lorem Ipsum Dolor",
-    },
-  ],
-  [
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "11 February 2025",
-      text: "Second page comment. Lorem Ipsum Dolor Lorem Ipsum Dolor.",
-    },
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "11 February 2025",
-      text: "Second page comment. Lorem Ipsum Dolor Lorem Ipsum Dolor.",
-    },
-  ],
-  [
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "12 February 2025",
-      text: "Third page comment. Lorem Ipsum Dolor.",
-    },
-    {
-      author: "Author Name",
-      likes: 12,
-      dislikes: 1,
-      date: "12 February 2025",
-      text: "Third page comment. Lorem Ipsum Dolor.",
-    },
-  ],
-];
+import { commentsData } from './data/comments';
 
 function Comment({ id, author, date, text, likes = 0, dislikes = 0 }) {
   const isOwn = typeof id === 'string' && id.startsWith('own-');
