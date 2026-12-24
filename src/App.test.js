@@ -47,6 +47,21 @@ describe('article page', () => {
     expect(firstOnPage2).toHaveAttribute('aria-pressed', 'false');
   });
 
+  it('still shows a reaction after leaving the page and coming back', async () => {
+    const goTo = (page) => userEvent.click(screen.getByRole('button', { name: `Comments page ${page}` }));
+    await userEvent.click(within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ })[0]);
+    await goTo(2);
+    await goTo(1);
+    expect(within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ })[0]).toHaveTextContent('Like 13');
+  });
+
+  it('starts a new page when a page is full', async () => {
+    await userEvent.type(screen.getByRole('textbox', { name: 'Write your comment' }), 'One more{Enter}');
+    expect(within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ })).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Comments page 4' }));
+    expect(within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ })).toHaveLength(1);
+  });
+
   it('selects and clears an article reaction', async () => {
     const love = screen.getByRole('button', { name: /Love/ });
     await userEvent.click(love);
