@@ -76,6 +76,14 @@ describe('article page', () => {
     expect(screen.queryByRole('list', { name: 'Replies' })).not.toBeInTheDocument();
   });
 
+  it('deletes only your own comment', async () => {
+    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Write your comment' }), 'Oops{Enter}');
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.queryByText('Oops')).not.toBeInTheDocument();
+    expect(screen.getByText('6 Comments')).toBeInTheDocument();
+  });
+
   it('selects and clears an article reaction', async () => {
     const love = screen.getByRole('button', { name: /Love/ });
     await userEvent.click(love);

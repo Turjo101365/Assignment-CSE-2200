@@ -8,7 +8,7 @@ const REACTIONS = [
 ];
 
 /** One comment with its like and dislike buttons. */
-export function Comment({ comment, onReact, onReply, onReport }) {
+export function Comment({ comment, onReact, onReply, onReport, onDelete }) {
   const { author, date, text, isOwn, reaction, reported, replies = [] } = comment;
   const [replying, setReplying] = useState(false);
 
@@ -19,7 +19,9 @@ export function Comment({ comment, onReact, onReply, onReport }) {
         <div className="comment-header">
           {isOwn ? <span className="author-name">{author}</span> : <Link to="/author" className="author-name">{author}</Link>},{' '}
           <span className="comment-date">{date}</span>
-          {!isOwn && (
+          {isOwn ? (
+            <button type="button" className="report-link" onClick={onDelete}>Delete</button>
+          ) : (
             <button type="button" className="report-link" aria-pressed={Boolean(reported)} onClick={onReport}>
               {reported ? 'Reported' : 'Report'}
             </button>

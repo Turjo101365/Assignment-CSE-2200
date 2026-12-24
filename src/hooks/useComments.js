@@ -20,6 +20,7 @@ export function useComments() {
     comments,
     post: (text) => setComments((all) => [{ ...written(text), likes: 0, dislikes: 0 }, ...all]),
     reply: (id, text) => update(id, (comment) => ({ replies: [...(comment.replies ?? []), written(text)] })),
+    remove: (id) => setComments((all) => all.filter((comment) => comment.id !== id)),
     react: (id, reaction) => update(id, (comment) => ({ reaction: comment.reaction === reaction ? null : reaction })),
     report: (id) => update(id, (comment) => ({ reported: !comment.reported })),
   };
