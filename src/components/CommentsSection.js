@@ -5,9 +5,11 @@ import { CommentForm } from './CommentForm';
 
 /** The list of comments with the form and the pages. */
 export function CommentsSection() {
-  const { comments, post, reply, react, report } = useComments();
-  const [page, setPage] = useState(0);
+  const { comments, post, reply, remove, react, report } = useComments();
+  const [chosenPage, setPage] = useState(0);
   const pageCount = Math.ceil(comments.length / COMMENTS_PER_PAGE);
+  // Deleting the only comment of the last page removes that page.
+  const page = Math.min(chosenPage, Math.max(pageCount - 1, 0));
   const visible = comments.slice(page * COMMENTS_PER_PAGE, (page + 1) * COMMENTS_PER_PAGE);
 
   return (
@@ -29,6 +31,7 @@ export function CommentsSection() {
           onReact={(reaction) => react(comment.id, reaction)}
           onReply={(text) => reply(comment.id, text)}
           onReport={() => report(comment.id)}
+          onDelete={() => remove(comment.id)}
         />
       ))}
       <nav className="pagination" aria-label="Comment pages">
