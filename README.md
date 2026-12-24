@@ -45,8 +45,9 @@ A single-page layout exercise: recreate an article page with an author profile c
 ### Key features
 
 - **Author card:** a round picture placeholder, name and a short line of text.
-- **Reactions bar:** Like, Love, Angry and Sad with percentages; clicking one makes it active.
-- **Comments:** "20 Comments" with an input box, per-comment reactions and three pages of sample comments.
+- **Reactions bar:** Like, Love, Angry and Sad with percentages; clicking one selects it, clicking again clears it.
+- **Comments:** a running total, a box to post your own comment, Like / Dislike counts that react to clicks, and three pages of sample comments.
+- **Accessibility:** every control is a real button with a keyboard focus outline and a screen-reader state.
 - **Routing:** React Router with `/` (article) and `/author` (author profile).
 
 ## Screenshots
@@ -55,7 +56,7 @@ Every page, one picture each. Captured from a local production build.
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/article.webp" alt="Article page"><br><sub><b>Article page</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/comments.webp" alt="Reactions &amp; comments"><br><sub><b>Reactions &amp; comments</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/page-2.webp" alt="Comments page 2"><br><sub><b>Comments page 2</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/page-2.webp" alt="Comments page 2"><br><sub><b>Comments page 2</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/author.webp" alt="Author page"><br><sub><b>Author page</b></sub></td></tr>
 </table>
 
 ## Architecture
@@ -64,9 +65,8 @@ Every page, one picture each. Captured from a local production build.
 flowchart LR
     R["React Router"] --> H["Home ( / )"]
     R --> AP["AuthorProfile ( /author )"]
-    H --> A["AuthorProfile"]
     H --> RB["ReactionsBar<br/>active reaction state"]
-    H --> CS["CommentsSection<br/>page state"]
+    H --> CS["CommentsSection<br/>comments, page and draft state"]
     CS --> C["Comment<br/>own reaction state"]
 ```
 
@@ -74,6 +74,7 @@ flowchart LR
 |---|---|
 | `src/App.js` | Routes and components: `AuthorProfile`, `ReactionsBar`, `Comment`, `CommentsSection`, `Home` |
 | `src/App.css` | Styles |
+| `src/App.test.js` | React Testing Library tests |
 | `src/index.js` | Entry point |
 | `public/` | Static assets |
 
@@ -81,10 +82,10 @@ flowchart LR
 
 | Component | State | What it does |
 |---|---|---|
-| `AuthorProfile` | — | Picture placeholder, name and a short line of text |
+| `AuthorProfile` | — | Picture placeholder, name, a short line of text and a link back to the article |
 | `ReactionsBar` | `active` | Four reactions with percentages; one can be selected |
 | `Comment` | `reaction` | One comment with its own reaction buttons |
-| `CommentsSection` | `page` | Comment input and three pages of comments with pagination buttons |
+| `CommentsSection` | `page`, `pages`, `draft` | Posts new comments to page 1 and shows three pages of comments with pagination buttons |
 | `Home` | — | The article page that puts them together |
 
 ## Quick start
@@ -92,13 +93,15 @@ flowchart LR
 ```bash
 npm install
 npm start        # http://localhost:3000
+npm test         # Jest + React Testing Library
 npm run build    # production build in build/
 ```
 
 ## Limitations
 
 - Coursework: the article and comments are placeholder text, and nothing is saved.
-- There is no backend; reactions and the comment box reset on reload.
+- There is no backend; reactions and posted comments reset on reload.
+- Report and Reply are buttons without an action yet.
 
 ## Credits
 
