@@ -14,12 +14,12 @@ export function useComments() {
 
   const update = (id, change) => setComments((all) => all.map((comment) => (comment.id === id ? { ...comment, ...change(comment) } : comment)));
 
+  const written = (text) => ({ id: `own-${Date.now()}`, isOwn: true, author: 'You', date: formatCommentDate(new Date()), text });
+
   return {
     comments,
-    post: (text) => {
-      const comment = { id: `own-${Date.now()}`, isOwn: true, author: 'You', date: formatCommentDate(new Date()), text, likes: 0, dislikes: 0 };
-      setComments((all) => [comment, ...all]);
-    },
+    post: (text) => setComments((all) => [{ ...written(text), likes: 0, dislikes: 0 }, ...all]),
+    reply: (id, text) => update(id, (comment) => ({ replies: [...(comment.replies ?? []), written(text)] })),
     react: (id, reaction) => update(id, (comment) => ({ reaction: comment.reaction === reaction ? null : reaction })),
     report: (id) => update(id, (comment) => ({ reported: !comment.reported })),
   };

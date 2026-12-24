@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CommentForm } from './CommentForm';
 
 const REACTIONS = [
   { name: 'like', label: 'Like', count: 'likes' },
@@ -6,8 +8,9 @@ const REACTIONS = [
 ];
 
 /** One comment with its like and dislike buttons. */
-export function Comment({ comment, onReact, onReport }) {
-  const { author, date, text, isOwn, reaction, reported } = comment;
+export function Comment({ comment, onReact, onReply, onReport }) {
+  const { author, date, text, isOwn, reaction, reported, replies = [] } = comment;
+  const [replying, setReplying] = useState(false);
 
   return (
     <div className="comment-row">
@@ -35,8 +38,29 @@ export function Comment({ comment, onReact, onReport }) {
               {label} {comment[count] + (reaction === name ? 1 : 0)}
             </button>
           ))}
-          <button type="button" className="reply-link">Reply</button>
+          <button type="button" className="reply-link" aria-expanded={replying} onClick={() => setReplying(!replying)}>
+            {replying ? 'Cancel' : 'Reply'}
+          </button>
         </div>
+        {replying && (
+          <CommentForm
+            label={`Reply to ${author}`}
+            placeholder="Write your reply.."
+            button="Send"
+            autoFocus
+            onSend={(reply) => { onReply(reply); setReplying(false); }}
+          />
+        )}
+        {replies.length > 0 && (
+          <ul className="reply-list" aria-label="Replies">
+            {replies.map((reply) => (
+              <li key={reply.id}>
+                <span className="author-name">{reply.author}</span>, <span className="comment-date">{reply.date}</span>
+                <div className="comment-text">{reply.text}</div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
