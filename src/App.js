@@ -90,7 +90,8 @@ const commentsData = [
   ],
 ];
 
-function Comment({ author, date, text, likes = 0, dislikes = 0 }) {
+function Comment({ id, author, date, text, likes = 0, dislikes = 0 }) {
+  const isOwn = typeof id === 'string' && id.startsWith('own-');
   const [reaction, setReaction] = useState(null);
 
   return (
@@ -98,7 +99,8 @@ function Comment({ author, date, text, likes = 0, dislikes = 0 }) {
       <div className="circle" aria-hidden="true"></div>
       <div className="comment-content">
         <div className="comment-header">
-          <Link to="/author" className="author-name">{author}</Link>, <span className="comment-date">{date}</span>
+          {isOwn ? <span className="author-name">{author}</span> : <Link to="/author" className="author-name">{author}</Link>},{' '}
+          <span className="comment-date">{date}</span>
           <button type="button" className="report-link">Report</button>
         </div>
         <div className="comment-text">{text}</div>
@@ -126,9 +128,26 @@ function Comment({ author, date, text, likes = 0, dislikes = 0 }) {
   );
 }
 
+/** "24 December 2026", the format the sample comments use */
+export function formatCommentDate(date) {
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 function CommentsSection() {
   const [page, setPage] = useState(0);
-  const totalComments = commentsData.reduce((sum, pageComments) => sum + pageComments.length, 0);
+  const [pages, setPages] = useState(commentsData);
+  const [draft, setDraft] = useState('');
+  const totalComments = pages.reduce((sum, pageComments) => sum + pageComments.length, 0);
+
+  const postComment = (e) => {
+    e.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    const comment = { id: `own-${Date.now()}`, author: 'You', date: formatCommentDate(new Date()), text, likes: 0, dislikes: 0 };
+    setPages(([first, ...rest]) => [[comment, ...first], ...rest]);
+    setPage(0);
+    setDraft('');
+  };
 
   return (
     <div className="comments-box">
@@ -136,12 +155,24 @@ function CommentsSection() {
         {totalComments} {totalComments === 1 ? 'Comment' : 'Comments'}
       </div>
       <hr className="divider" />
-      <input className="comment-input" placeholder="Write your comment.." aria-label="Write your comment" />
-      {commentsData[page].map((c, i) => (
-        <Comment key={`${page}-${i}`} {...c} />
+      <form className="comment-form" onSubmit={postComment}>
+        <input
+          className="comment-input"
+          placeholder="Write your comment.."
+          aria-label="Write your comment"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          maxLength={500}
+        />
+        <button type="submit" className="comment-post" disabled={!draft.trim()}>
+          Post
+        </button>
+      </form>
+      {pages[page].map((c, i) => (
+        <Comment key={c.id ?? `${page}-${i}`} {...c} />
       ))}
       <nav className="pagination" aria-label="Comment pages">
-        {commentsData.map((_, num) => (
+        {pages.map((_, num) => (
           <button
             key={num}
             className={`page-btn${page === num ? ' active' : ''}`}
