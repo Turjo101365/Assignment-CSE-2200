@@ -314,3 +314,39 @@
   outline: 2px solid #1a3180;
   outline-offset: 2px;
 }
+
+/* Comment box with its Post button tucked into the input's right padding */
+.comment-form {
+  position: relative;
+  width: 90%;
+  margin-bottom: 18px;
+}
+.comment-form .comment-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 72px;
+  margin-bottom: 0;
+}
+.comment-post {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 16px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: #1a3180;
+  color: #fff;
+  cursor: pointer;
+}
+.comment-post:disabled {
+  background: #9aa7cf;
+  cursor: default;
+}
+.comment-post:focus-visible {
+  outline: 2px solid #1a3180;
+  outline-offset: 2px;
+}
