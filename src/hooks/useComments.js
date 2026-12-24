@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { commentsData } from '../data/comments';
 
 export const COMMENTS_PER_PAGE = 2;
@@ -8,9 +8,31 @@ export function formatCommentDate(date) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/** Every comment with what the reader did to it. The state lives here, so it survives a change of page. */
+const STORAGE_KEY = 'article-comments';
+
+const sampleComments = () => commentsData.flat().map((comment, index) => ({ ...comment, id: `sample-${index}` }));
+
+/** The comments of the last visit, or the samples when nothing usable is stored. */
+function loadComments() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : sampleComments();
+  } catch {
+    return sampleComments();
+  }
+}
+
+/** Every comment with what the reader did to it. Kept in this browser, so it survives a reload. */
 export function useComments() {
-  const [comments, setComments] = useState(() => commentsData.flat().map((comment, index) => ({ ...comment, id: `sample-${index}` })));
+  const [comments, setComments] = useState(loadComments);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+    } catch {
+      // Storage is full or blocked: the page still works, only without saving.
+    }
+  }, [comments]);
 
   const update = (id, change) => setComments((all) => all.map((comment) => (comment.id === id ? { ...comment, ...change(comment) } : comment)));
 
