@@ -1,0 +1,81 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App, { formatCommentDate } from './App';
+
+const renderAt = (path = '/') => {
+  window.history.pushState({}, '', path);
+  return render(<App />);
+};
+
+const commentsBox = () => screen.getByText(/Comments?$/).closest('.comments-box');
+
+describe('article page', () => {
+  beforeEach(() => renderAt('/'));
+
+  it('counts every comment in the header', () => {
+    expect(screen.getByText('6 Comments')).toBeInTheDocument();
+  });
+
+  it('switches comment pages', async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Comments page 2' }));
+    expect(within(commentsBox()).getAllByText(/Second page comment/)).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Comments page 2' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('adds one to the like count and takes it back', async () => {
+    const [like] = within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ });
+    await userEvent.click(like);
+    expect(like).toHaveTextContent('Like 13');
+    expect(like).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(like);
+    expect(like).toHaveTextContent('Like 12');
+  });
+
+  it('keeps a reaction with its own comment when the page changes', async () => {
+    const [like] = within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ });
+    await userEvent.click(like);
+    await userEvent.click(screen.getByRole('button', { name: 'Comments page 2' }));
+    const [firstOnPage2] = within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ });
+    expect(firstOnPage2).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('selects and clears an article reaction', async () => {
+    const love = screen.getByRole('button', { name: /Love/ });
+    await userEvent.click(love);
+    expect(love).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(love);
+    expect(love).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('posts a comment to the top of page 1', async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Comments page 3' }));
+    const box = screen.getByRole('textbox', { name: 'Write your comment' });
+    await userEvent.type(box, 'Great read{Enter}');
+    expect(screen.getByText('7 Comments')).toBeInTheDocument();
+    expect(screen.getByText('Great read')).toBeInTheDocument();
+    expect(screen.getByText('You')).toBeInTheDocument();
+    expect(box).toHaveValue('');
+    expect(screen.getByRole('button', { name: 'Comments page 1' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('does not post an empty comment', async () => {
+    const post = screen.getByRole('button', { name: 'Post' });
+    expect(post).toBeDisabled();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Write your comment' }), '   ');
+    expect(post).toBeDisabled();
+  });
+});
+
+describe('author page', () => {
+  it('links back to the article', async () => {
+    renderAt('/author');
+    await userEvent.click(screen.getByRole('link', { name: /Back to the article/ }));
+    expect(screen.getByText('6 Comments')).toBeInTheDocument();
+  });
+});
+
+describe('formatCommentDate', () => {
+  it('writes dates like the sample comments', () => {
+    expect(formatCommentDate(new Date(2025, 1, 10))).toBe('10 February 2025');
+  });
+});
