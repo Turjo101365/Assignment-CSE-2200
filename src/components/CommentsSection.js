@@ -1,23 +1,14 @@
 import { useState } from 'react';
 import { COMMENTS_PER_PAGE, useComments } from '../hooks/useComments';
 import { Comment } from './Comment';
+import { CommentForm } from './CommentForm';
 
 /** The list of comments with the form and the pages. */
 export function CommentsSection() {
-  const { comments, post, react, report } = useComments();
+  const { comments, post, reply, react, report } = useComments();
   const [page, setPage] = useState(0);
-  const [draft, setDraft] = useState('');
   const pageCount = Math.ceil(comments.length / COMMENTS_PER_PAGE);
   const visible = comments.slice(page * COMMENTS_PER_PAGE, (page + 1) * COMMENTS_PER_PAGE);
-
-  const submit = (e) => {
-    e.preventDefault();
-    const text = draft.trim();
-    if (!text) return;
-    post(text);
-    setPage(0);
-    setDraft('');
-  };
 
   return (
     <div className="comments-box">
@@ -25,24 +16,18 @@ export function CommentsSection() {
         {comments.length} {comments.length === 1 ? 'Comment' : 'Comments'}
       </div>
       <hr className="divider" />
-      <form className="comment-form" onSubmit={submit}>
-        <input
-          className="comment-input"
-          placeholder="Write your comment.."
-          aria-label="Write your comment"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          maxLength={500}
-        />
-        <button type="submit" className="comment-post" disabled={!draft.trim()}>
-          Post
-        </button>
-      </form>
+      <CommentForm
+        label="Write your comment"
+        placeholder="Write your comment.."
+        button="Post"
+        onSend={(text) => { post(text); setPage(0); }}
+      />
       {visible.map((comment) => (
         <Comment
           key={comment.id}
           comment={comment}
           onReact={(reaction) => react(comment.id, reaction)}
+          onReply={(text) => reply(comment.id, text)}
           onReport={() => report(comment.id)}
         />
       ))}

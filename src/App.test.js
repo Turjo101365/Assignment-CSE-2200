@@ -62,6 +62,20 @@ describe('article page', () => {
     expect(within(commentsBox()).getAllByRole('button', { name: /^Like \d+$/ })).toHaveLength(1);
   });
 
+  it('adds a reply under its comment', async () => {
+    await userEvent.click(screen.getAllByRole('button', { name: 'Reply' })[0]);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Reply to Author Name' }), 'I agree{Enter}');
+    expect(within(screen.getByRole('list', { name: 'Replies' })).getByText('I agree')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Reply to Author Name' })).not.toBeInTheDocument();
+    expect(screen.getByText('6 Comments')).toBeInTheDocument();
+  });
+
+  it('closes the reply form without sending', async () => {
+    await userEvent.click(screen.getAllByRole('button', { name: 'Reply' })[0]);
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('list', { name: 'Replies' })).not.toBeInTheDocument();
+  });
+
   it('selects and clears an article reaction', async () => {
     const love = screen.getByRole('button', { name: /Love/ });
     await userEvent.click(love);
