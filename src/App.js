@@ -22,16 +22,18 @@ function ReactionsBar() {
   const [active, setActive] = useState(null);
 
   return (
-    <div className="reactions-bar">
+    <div className="reactions-bar" role="group" aria-label="React to this article">
       {reactions.map((r, idx) => (
-        <div
+        <button
+          type="button"
           key={r.label}
           className={`reaction${active === idx ? ' active' : ''}`}
-          onClick={() => setActive(idx)}
+          aria-pressed={active === idx}
+          onClick={() => setActive(active === idx ? null : idx)}
         >
-          <div className="reaction-label">{r.label}</div>
-          <div className="reaction-percent">{r.percent}</div>
-        </div>
+          <span className="reaction-label">{r.label}</span>
+          <span className="reaction-percent">{r.percent}</span>
+        </button>
       ))}
     </div>
   );
@@ -81,27 +83,31 @@ function Comment({ author, date, text }) {
 
   return (
     <div className="comment-row">
-      <div className="circle"></div>
+      <div className="circle" aria-hidden="true"></div>
       <div className="comment-content">
         <div className="comment-header">
           <Link to="/author" className="author-name">{author}</Link>, <span className="comment-date">{date}</span>
-          <span className="report-link">Report</span>
+          <button type="button" className="report-link">Report</button>
         </div>
         <div className="comment-text">{text}</div>
         <div className="comment-actions">
-          <span
+          <button
+            type="button"
             className={`comment-reaction${reaction === 'like' ? ' active' : ''}`}
+            aria-pressed={reaction === 'like'}
             onClick={() => setReaction(reaction === 'like' ? null : 'like')}
           >
             Like 12
-          </span>
-          <span
+          </button>
+          <button
+            type="button"
             className={`comment-reaction${reaction === 'dislike' ? ' active' : ''}`}
+            aria-pressed={reaction === 'dislike'}
             onClick={() => setReaction(reaction === 'dislike' ? null : 'dislike')}
           >
             Dislike 1
-          </span>
-          <span className="reply-link">Reply</span>
+          </button>
+          <button type="button" className="reply-link">Reply</button>
         </div>
       </div>
     </div>
@@ -115,21 +121,23 @@ function CommentsSection() {
     <div className="comments-box">
       <div className="comments-title">20 Comments</div>
       <hr className="divider" />
-      <input className="comment-input" placeholder="Write your comment.." />
+      <input className="comment-input" placeholder="Write your comment.." aria-label="Write your comment" />
       {commentsData[page].map((c, i) => (
         <Comment key={i} {...c} />
       ))}
-      <div className="pagination">
+      <nav className="pagination" aria-label="Comment pages">
         {[0, 1, 2].map(num => (
           <button
             key={num}
             className={`page-btn${page === num ? ' active' : ''}`}
+            aria-label={`Comments page ${num + 1}`}
+            aria-current={page === num ? 'page' : undefined}
             onClick={() => setPage(num)}
           >
             {num + 1}
           </button>
         ))}
-      </div>
+      </nav>
     </div>
   );
 }
