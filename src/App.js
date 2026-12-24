@@ -5,9 +5,10 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 function AuthorProfile() {
   return (
     <div className="profile-card">
-      <div className="circle"></div>
+      <div className="circle" aria-hidden="true"></div>
       <h2>Author Name</h2>
       <p>Lorem Ipsum Dolor</p>
+      <Link to="/" className="back-link">← Back to the article</Link>
     </div>
   );
 }
